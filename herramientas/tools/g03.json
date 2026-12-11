@@ -28,7 +28,7 @@
   {
    "id": "s5",
    "zoom": 1.4,
-   "voz": "Para corregir algo, toca Editar. Cambia lo que necesites, por ejemplo el WhatsApp o el barrio, y toca Guardar cambios. La tarjeta se actualiza sin recargar."
+   "voz": "Para corregir algo, toca Editar. Cambia lo que necesites, por ejemplo el barrio, y toca Guardar cambios. En el computador, los campos de la ventana se acomodan en columnas. La tarjeta se actualiza sin recargar."
   },
   {
    "id": "s6",
@@ -43,15 +43,30 @@
   {
    "id": "s8",
    "zoom": 1.4,
-   "voz": "Cuando un líder confirma un fallecimiento, el registro aparece en la pastilla Por eliminar. Revísalo y toca Eliminar: pide la clave de eliminación de seis dígitos y se borra de forma definitiva."
+   "voz": "Cuando un líder confirma un fallecimiento, el registro aparece en la pastilla Por eliminar. Revísalo y toca Eliminar: ya no pide clave, basta con tener el permiso de eliminar. Confirma y se borra de forma definitiva."
   },
   {
    "id": "s9",
    "zoom": 1.35,
-   "voz": "Si alguien ya no participa pero quieres conservar su historia, usa Inactivar. No se borra: queda guardado en la pastilla Inactivos."
+   "voz": "Los líderes también pueden pedir que se elimine a un referido. Cuando hay solicitudes, en Base de datos aparece el botón naranja Solicitudes con el número de pendientes. Ábrelo: ves la causa, quién la pidió y la fecha."
   },
   {
    "id": "s10",
+   "zoom": 1.35,
+   "voz": "Si mientras revisas un líder envía otra, entra a la lista sin cerrar la ventana; tampoco se cierra cuando otro usuario guarda. Marca una o varias y toca Rechazar: la app te pide confirmar, y el líder ve en su tarjeta que no se aprobó."
+  },
+  {
+   "id": "s11",
+   "zoom": 1.35,
+   "voz": "Para atender todas a la vez, toca Elegir todas y luego Eliminar. Confirma, y esos registros salen de la base de datos de una sola vez."
+  },
+  {
+   "id": "s12",
+   "zoom": 1.35,
+   "voz": "Si alguien ya no participa pero quieres conservar su historia, usa Inactivar. No se borra: queda guardado en la pastilla Inactivos."
+  },
+  {
+   "id": "s13",
    "zoom": 1.0,
    "voz": "Así cada registro tiene su historia completa y tu base de datos se mantiene limpia y confiable."
   }

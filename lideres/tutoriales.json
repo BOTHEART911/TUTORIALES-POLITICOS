@@ -1,6 +1,6 @@
 {
- "version": 1001,
- "actualizado": "2026-11-23",
+ "version": 1002,
+ "actualizado": "2026-12-11",
  "app": "LIDERES",
  "temas": [
   "Zona de líderes"
@@ -149,6 +149,67 @@
     ],
     [
      "1:32",
+     "Cierre"
+    ]
+   ]
+  },
+  {
+   "id": "L03",
+   "orden": 3,
+   "tema": "Zona de líderes",
+   "titulo": "Pide que eliminen a un referido",
+   "descripcion": "Botón Eliminar en la tarjeta, causa obligatoria, marca «Eliminación solicitada», cambiar la causa o retractarse, y qué pasa si la aprueban o no.",
+   "rutas": [
+    "l-referidos"
+   ],
+   "palabras": [
+    "eliminar",
+    "eliminacion",
+    "borrar",
+    "quitar referido",
+    "solicitud de eliminacion",
+    "causa",
+    "retractarme",
+    "repetido",
+    "se fue del municipio",
+    "no se aprobo"
+   ],
+   "youtube": "",
+   "short": "",
+   "shortImg": "lideres/img/L03v.jpg",
+   "duracion": "1:27",
+   "activo": true,
+   "capitulos": [
+    [
+     "0:00",
+     "Introducción"
+    ],
+    [
+     "0:03",
+     "No lo borras: lo pides"
+    ],
+    [
+     "0:13",
+     "El botón rojo Eliminar"
+    ],
+    [
+     "0:20",
+     "La causa, obligatoria"
+    ],
+    [
+     "0:37",
+     "Enviar la solicitud"
+    ],
+    [
+     "0:47",
+     "Cambiar la causa o retractarte"
+    ],
+    [
+     "1:03",
+     "Si la aprueban o no"
+    ],
+    [
+     "1:16",
      "Cierre"
     ]
    ]

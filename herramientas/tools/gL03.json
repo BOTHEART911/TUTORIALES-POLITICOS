@@ -1,0 +1,60 @@
+{
+ "id": "L03",
+ "titulo": "Pide que eliminen a un referido",
+ "sub": "Tú lo pides, el equipo decide",
+ "num": 3,
+ "siguiente": "",
+ "zona": "ZONA DE LÍDERES",
+ "barra": "Zona de líderes · app de la campaña",
+ "escenas": [
+  {
+   "id": "s1",
+   "zoom": 1.0,
+   "voz": "¿Un referido se fue del municipio, está repetido o ya no apoya? No lo borras tú: lo pides, y el equipo de campaña decide."
+  },
+  {
+   "id": "s2",
+   "zoom": 1.35,
+   "voz": "En Mis referidos, ubica la tarjeta de la persona y toca el botón rojo Eliminar, al lado de Ceder."
+  },
+  {
+   "id": "s3",
+   "zoom": 1.35,
+   "voz": "Se abre Solicitar eliminación. Mientras se revisa, la persona sigue en tu lista. La causa es obligatoria: si la dejas vacía, la app te la pide. Escribe una causa clara, por ejemplo: se trasladó a Ibagué hace un año."
+  },
+  {
+   "id": "s4",
+   "zoom": 1.35,
+   "voz": "Toca Enviar solicitud. La tarjeta queda marcada como Eliminación solicitada, con tu causa, y el botón ahora dice Solicitada."
+  },
+  {
+   "id": "s5",
+   "zoom": 1.35,
+   "voz": "Toca la marca para revisar tu solicitud: puedes ampliar o cambiar la causa y tocar Guardar cambios. Y si te equivocaste, abre otra vez la marca y toca Retractarme: la solicitud se retira y el botón vuelve a decir Eliminar."
+  },
+  {
+   "id": "s6",
+   "zoom": 1.3,
+   "voz": "Después, el equipo decide. Si la aprueban, el referido sale solo de tu lista. Si no, la tarjeta dice No se aprobó la eliminación, y puedes volver a pedirla."
+  },
+  {
+   "id": "s7",
+   "zoom": 1.0,
+   "voz": "Una buena causa ayuda a que la decisión sea rápida. Así tu lista queda limpia y al día."
+  }
+ ],
+ "mini": {
+  "texto": "No lo borras: lo pides",
+  "linea2": "Eliminar un referido",
+  "escena_h": "s4",
+  "q_h": 0.9,
+  "recorte_h": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "escena_v": "s4",
+  "q_v": 0.9
+ }
+}

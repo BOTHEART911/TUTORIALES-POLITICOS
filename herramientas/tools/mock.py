@@ -117,6 +117,20 @@ EVENTOS = [{'id': str(30 + k), 'evento': e, 'fecha': _fecha(dt.date.today() + dt
                ('Caminata por la vereda El Llano', 6, '07:00', '11:00', 'Vereda El Llano', 'Felipe Ortiz Ríos', 0, 'PROGRAMADO')])]
 
 
+
+# 10/12/2026 · solicitudes de eliminación que envían los líderes (pieza se=1 de priv.baseDatos)
+def _se_item(k, persona, causa, dias):
+    lid = next((l for l in LIDERES if l['codigo'] == persona.get('referencia')), LIDERES[0])
+    f = dt.datetime.now() - dt.timedelta(days=dias, hours=k * 3)
+    return {'id': 'SE%04d' % (k + 1), 'doc': persona['documento'], 'nombre': persona['nombre'], 'lider': lid['codigo'],
+            'liderNombre': lid['nombre'], 'causa': causa, 'fecha': f.strftime('%d/%m/%Y %H:%M')}
+_SE_P = [x for x in PERSONAS if x['estado'] == 'ACTIVO' and not x.get('esLider') and x.get('referencia') and x['municipio'] == 'Villa Ejemplo'][-12:]
+SE = [_se_item(0, _SE_P[0], 'Se trasladó a Ibagué hace un año.', 2),
+      _se_item(1, _SE_P[3], 'Está repetido: lo registré dos veces con otra cédula.', 1),
+      _se_item(2, _SE_P[6], 'Ya no apoya la campaña; me lo dijo en la última visita.', 0)]
+SE_NUEVA = _se_item(3, _SE_P[9], 'Se fue a vivir a otro municipio y ya no vota aquí.', 0)
+
+
 def _user(u, tk='tk-ejemplo'):
     return dict(u, tk=tk, foto=FOTO['v'] if u.get('rol') == 'ADMIN' else '', permisos=u.get('permisos'))
 
@@ -140,7 +154,7 @@ def responder(accion, params, cuerpo):
         return {'ok': True, 'foto': FOTO['v']}
     if accion == 'priv.baseDatos':
         return {'ok': True, 'items': PERSONAS, 'lideres': LIDERES,
-                'columnas': [], 'dash': {'puestos': PUESTOS, 'puestoOtro': 'OTRO MUNICIPIO'}, 'rv': {}, 'registraduriaUrl': 'https://consultacenso.registraduria.gov.co/', 'pc': {'candidato': 'Candidato Ejemplo', 'plantilla': 'Buen día estimados líderes:\n\nLa base de datos se actualizó y hay {n} documentos por validar. Por favor revisen si tienen alguno ustedes o sus ahijados en la app: zona de líderes → Mis referidos.\n\nCordialmente,\n{nombre_candidato}'}}
+                'columnas': [], 'dash': {'puestos': PUESTOS, 'puestoOtro': 'OTRO MUNICIPIO'}, 'rv': {}, 'registraduriaUrl': 'https://consultacenso.registraduria.gov.co/', 'se': list(SE), 'pc': {'candidato': 'Candidato Ejemplo', 'plantilla': 'Buen día estimados líderes:\n\nLa base de datos se actualizó y hay {n} documentos por validar. Por favor revisen si tienen alguno ustedes o sus ahijados en la app: zona de líderes → Mis referidos.\n\nCordialmente,\n{nombre_candidato}'}}
     if accion == 'pub.residencias':
         return BARRIOS
     if accion == 'priv.validarDoc':
@@ -170,6 +184,17 @@ def responder(accion, params, cuerpo):
         return {'ok': True, 'card': c}
     if accion == 'priv.personaInactivar':
         c = _fila(p.get('documento')); c['estado'] = 'INACTIVO'; return {'ok': True, 'card': c}
+    if accion == 'priv.solElimLista':
+        return {'ok': True, 'items': list(SE)}
+    if accion == 'priv.solElimResolver':
+        ids = set(p.get('ids') or []); elim, res = [], []
+        for x in [x for x in SE if x['id'] in ids]:
+            SE.remove(x); res.append(x['id'])
+            if p.get('op') == 'aceptar':
+                c = _fila(x['doc'])
+                if c: PERSONAS.remove(c)
+                elim.append(x['doc'])
+        return {'ok': True, 'resueltos': res, 'eliminados': elim, 'fallidos': []}
     if accion == 'priv.personaEliminar':
         c = _fila(p.get('documento'))
         if c: PERSONAS.remove(c)

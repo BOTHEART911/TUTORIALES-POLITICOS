@@ -76,10 +76,10 @@ FORM = [['F1', 'Inscripción: Jornada de salud'], ['F2', 'Curso de emprendimient
 
 def _act():
     ds = [r['documento'] for r in REFS]
-    s = {ds[i]: [i % 2] for i in range(0, 99, 7)}
-    c = {ds[i]: 1 for i in range(3, 99, 9)}
-    e = {ds[i]: [i % 2] for i in range(1, 99, 5)}
-    f = {ds[i]: [i % 2] for i in range(2, 99, 8)}
+    s = {ds[i]: [i % 2] for i in range(0, len(ds), 7)}
+    c = {ds[i]: 1 for i in range(3, len(ds), 9)}
+    e = {ds[i]: [i % 2] for i in range(1, len(ds), 5)}
+    f = {ds[i]: [i % 2] for i in range(2, len(ds), 8)}
     return {'s': {'n': SERV, 'd': s}, 'c': {'d': c}, 'e': {'n': EVEN, 'd': e}, 'f': {'n': FORM, 'd': f}}
 
 
@@ -113,9 +113,13 @@ def _traza(d):
             'resumen': {'servicios': 1, 'serviciosAtendidos': 1, 'compromisos': 1, 'eventos': 1, 'formularios': 1}}
 
 
+# 10/12: solicitudes de eliminación del líder (pieza se=1): {doc: {e:'P'|'R', c, f}}
+SE = {}
+
+
 def _lista():
     return {'ok': True, 'referidos': REFS, 'opciones': OPC, 'gestion': {'propio': True, 'nombre': LIDER['nombre'], 'ahijados': []},
-            'act': _act(), 'pc': _pc(), 'rv': {}}
+            'act': _act(), 'pc': _pc(), 'rv': {}, 'se': dict(SE)}
 
 
 CONFIG = {'ok': True, 'conectar': 'Hola *{pn_referido}*\nTe comparto la App de *{pn_candidato}*\nInstala a través de este enlace: {APP_PUBLICA_URL}\nInicia sesión con tu CC: {documento}',
@@ -148,6 +152,12 @@ def responder(accion, params, cuerpo):
         r = _ref(p.get('refDoc'))
         if r: r['asistencia' if p.get('campo') == 'ASISTENCIA' else 'intencion'] = p.get('valor', '')
         return {'ok': True, 'fila': r}
+    if accion == 'pub.liderSolElim':
+        d = str(p.get('refDoc', ''))
+        if p.get('op') == 'retractar':
+            SE.pop(d, None); return {'ok': True}
+        SE[d] = {'e': 'P', 'c': str(p.get('causa', '')), 'f': _f(HOY)}
+        return {'ok': True, 'se': SE[d]}
     if accion == 'pub.lideresLista':
         return {'ok': True, 'lideres': LIDERES}
     if accion == 'pub.liderCeder':
