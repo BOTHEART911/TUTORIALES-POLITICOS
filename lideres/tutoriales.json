@@ -1,5 +1,5 @@
 {
- "version": 1002,
+ "version": 1003,
  "actualizado": "2026-12-11",
  "app": "LIDERES",
  "temas": [
@@ -174,8 +174,8 @@
     "se fue del municipio",
     "no se aprobo"
    ],
-   "youtube": "",
-   "short": "",
+   "youtube": "https://youtu.be/4vUlxUtOIVw",
+   "short": "https://youtube.com/shorts/dWIWJJa9dS4",
    "shortImg": "lideres/img/L03v.jpg",
    "duracion": "1:27",
    "activo": true,

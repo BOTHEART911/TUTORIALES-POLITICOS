@@ -1,6 +1,6 @@
 {
- "version": 2,
- "actualizado": "2026-11-22",
+ "version": 3,
+ "actualizado": "2026-12-11",
  "app": "PRIV",
  "temas": [
   "Primeros pasos",
@@ -169,8 +169,8 @@
    "id": "P03",
    "orden": 3,
    "tema": "Base de datos",
-   "titulo": "Ficha, por confirmar y validación",
-   "descripcion": "Detalles y trazabilidad, editar, por confirmar con motivo, validación de los líderes y Por eliminar.",
+   "titulo": "Ficha, validación y solicitudes",
+   "descripcion": "Detalles y trazabilidad, editar, por confirmar con motivo, validación de los líderes, Por eliminar sin clave y Solicitudes de eliminación (rechazar o eliminar varias a la vez).",
    "rutas": [
     "bd"
    ],
@@ -179,12 +179,16 @@
     "editar",
     "por confirmar",
     "validación",
-    "eliminar"
+    "eliminar",
+    "solicitudes",
+    "solicitud de eliminacion",
+    "rechazar",
+    "inactivar"
    ],
-   "youtube": "https://youtu.be/JGCPJBaP3fs",
-   "short": "https://youtube.com/shorts/fKpmVwuZRP4",
+   "youtube": "https://youtu.be/8dkE-bXrLS0",
+   "short": "https://youtube.com/shorts/ABpNGoRDOoU",
    "shortImg": "priv/img/P03v.jpg",
-   "duracion": "1:50",
+   "duracion": "2:37",
    "activo": true,
    "capitulos": [
     [
@@ -193,15 +197,15 @@
     ],
     [
      "0:03",
-     "Abrir la ficha de una persona"
+     "Abre la ficha"
     ],
     [
      "0:09",
-     "Trazabilidad: resumen e historia de gestiones"
+     "Trazabilidad"
     ],
     [
      "0:24",
-     "Pestaña Datos"
+     "Datos"
     ],
     [
      "0:32",
@@ -209,31 +213,39 @@
     ],
     [
      "0:42",
-     "Editar los datos"
+     "Editar (en computador, campos en columnas)"
     ],
     [
-     "0:54",
-     "Marcar Por confirmar con su motivo"
+     "0:58",
+     "Por confirmar con motivo"
     ],
     [
-     "1:04",
-     "Validación: mensaje para los líderes"
+     "1:08",
+     "Validación: aviso a los líderes"
     ],
     [
-     "1:16",
-     "Por eliminar: fallecidos confirmados por el líder"
+     "1:20",
+     "Por eliminar, sin clave"
     ],
     [
-     "1:29",
-     "Inactivar sin borrar"
+     "1:35",
+     "Solicitudes de eliminación de los líderes"
     ],
     [
-     "1:39",
+     "1:51",
+     "Rechazar sin cerrar la ventana"
+    ],
+    [
+     "2:06",
+     "Elegir todas y eliminar"
+    ],
+    [
+     "2:16",
+     "Inactivar"
+    ],
+    [
+     "2:26",
      "Cierre"
-    ],
-    [
-     "1:45",
-     "Siguiente tutorial"
     ]
    ]
   },
